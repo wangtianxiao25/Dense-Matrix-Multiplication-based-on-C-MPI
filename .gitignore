@@ -1,0 +1,7 @@
+.vscode/
+
+serial_matrix_vec_multi
+mpi_matrix_vec_multi
+
+serial_output.txt
+mpi_D*_output.txt

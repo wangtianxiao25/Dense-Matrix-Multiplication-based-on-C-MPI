@@ -28,7 +28,7 @@ void print_Vector_to_file(std::vector<int> &y, int n) {
     std::ofstream outFile(filename);
 
     if (!outFile.is_open()) {
-        std::cout << "fail to open the file" << std::endl;
+        printf("fail to open the file\n");
         return;
     }
 

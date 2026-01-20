@@ -65,15 +65,19 @@ int main(int argc, char* argv[]) {
 
     
     if (rank == 0) {
-        A.resize(n * n);
+        
         y.resize(n);
-        Gen_Matrix(A, n);
+        A.resize(n * n);
+        
         Gen_Vector(x, n);
+        Gen_Matrix(A, n);
+
     }
 
     MPI_Scatter(
-        A.data(), local_n * n, MPI_INT, local_A.data(), local_n * n, MPI_INT, 0, MPI_COMM_WORLD
+        rank == 0 ? A.data() : NULL, local_n * n, MPI_INT, local_A.data(), local_n * n, MPI_INT, 0, MPI_COMM_WORLD
     );
+    
     MPI_Bcast(
         x.data(), n, MPI_INT, 0, MPI_COMM_WORLD
     );
@@ -90,7 +94,7 @@ int main(int argc, char* argv[]) {
         local_y.data(),  
         local_n,         
         MPI_INT,
-        y.data(),        
+        rank == 0 ? y.data() : NULL,        
         local_n,         
         MPI_INT,
         0, MPI_COMM_WORLD

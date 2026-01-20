@@ -2,6 +2,7 @@
 
 serial_matrix_vec_multi
 mpi_matrix_vec_multi
+mpi_matrix_vec_multi_block
 
 serial_output.txt
 mpi_D*_output.txt

@@ -46,8 +46,10 @@ int main(int argc, char* argv[]) {
     std::vector< std::vector<int> > A(n, std::vector<int>(n));
     std::vector<int> x(n);
     std::vector<int> y(n);
-    Gen_Matrix(A, n);
+    
     Gen_Vector(x, n);
+    Gen_Matrix(A, n);
+    
     int i, j;
     for (i = 0; i < n; i++) {
         y[i] = 0.0;

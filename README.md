@@ -32,6 +32,8 @@ This project implements dense matrix-vector multiplication based on C language a
 
 - `serial_matrix_vec_multi.cpp`: A reference program implementing serial matrix-vector multiplication.
 
+- `mpi_matrix_vec_multi_block.cpp`: The main program implementing MPI parallel matrix-vector multiplication with block distribution.
+
 - `README.md`: Project description file.
 
 # 中文简介
@@ -65,5 +67,7 @@ This project implements dense matrix-vector multiplication based on C language a
 - `mpi_matrix_vec_multi.cpp`：实现MPI并行矩阵与向量乘法的主程序。
 
 - `serial_matrix_vec_multi.cpp`：实现串行矩阵与向量乘法的参考程序。
+
+- `mpi_matrix_vec_multi_block.cpp`：实现MPI并行矩阵与向量乘法（块分布）的主程序。
 
 - `README.md`：项目说明文件。

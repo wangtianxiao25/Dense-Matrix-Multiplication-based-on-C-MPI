@@ -71,14 +71,22 @@ int main(int argc, char* argv[]) {
 
     if (rank == 0) {
         std::vector<int> temp_block(local_n * n);
+        std::vector<MPI_Request> send_reqs(size - 1);
+        int req_idx = 0;
         for (int p = 0; p < size; p++) {
             Gen_Single_Block(temp_block, n, local_n);
             if (p == 0) {
                 local_A = temp_block;
             } else {
-                MPI_Send(temp_block.data(), local_n * n, MPI_INT, p, 0, MPI_COMM_WORLD);
+                MPI_Isend(temp_block.data(), local_n * n, MPI_INT, p, 0, MPI_COMM_WORLD, &send_reqs[req_idx++]);
             }
         }
+        if (size > 1)
+        MPI_Waitall(
+                send_reqs.size(),
+                send_reqs.data(),
+                MPI_STATUSES_IGNORE
+            );
     } else {
         MPI_Recv(local_A.data(), local_n * n, MPI_INT, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
     }
